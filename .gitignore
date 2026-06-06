@@ -21,3 +21,4 @@ __pycache__/
 # Legacy local walkthroughs with machine-specific setup notes.
 LINE_BY_LINE_EXPLANATION.md
 PROJECT_DOCUMENTATION.md
+dbt_internal_packages/

@@ -13,7 +13,11 @@ renamed as (
     select
         -- The raw CSV headers contain spaces, so raw columns need double quotes.
         -- The `as item_fat_content` part gives each column a clean dbt name.
-        nullif(trim("Item Fat Content"), '') as item_fat_content,
+        CASE 
+        WHEN UPPER(TRIM("Item Fat Content")) IN ('LOW FAT', 'LF') THEN 'Low Fat'
+        WHEN UPPER(TRIM("Item Fat Content")) IN ('REGULAR', 'REG') THEN 'Regular'
+        ELSE NULL
+        END AS item_fat_content,
         nullif(trim("Item Identifier"), '') as item_identifier,
         nullif(trim("Item Type"), '') as item_type,
 
